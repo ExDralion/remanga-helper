@@ -2691,6 +2691,7 @@
       .g-main-bonuses { grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); }.g-main-bonus b { font-size:13px; }
       .g-my-contribution small { margin-left:auto; }.g-role-tag { font-size:8px; }
     }
+    @media(max-width:360px) { .g-head { padding-block:14px; } }
     @media(prefers-reduced-motion:reduce) { *, *:before, *:after { transition:none!important; animation:none!important; } }
     video, img { max-width: 100%; }
   `;

@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl8qWIr9ePMXS8O2/+bZ3A7GGHhEOktdwBfISQnp8W6ckhfbpw74vTc9w3QYeZpmWpHpI2aXdMqA60C8e0ELy4+Ju8WeIzcYkGm6SzRzGSxuPX+pnpKFtwm8+ZkRyABBIqh5X+yBT2i4EHtKNltu03AQWmCOQMXQqsIe55tzDscCYl61hPk0o+Ze5cpF3rxfXMlaFO2+BXyjigF7p1CPgRUdjWJbxJy7bH5GnJR88H+93Kn/EZJPS9F8FPDZxh5DF+Ap8sMWEtLDkdh11U1fNE3/ZjycRAGDM+0eCyc4cFpRsQUyfSp2voh4XumLdJGWQDJwCPHtr05kS8iz1zxsaBwIDAQAB",
   "name": "SailorM ReManga Helper",
   "description": "Личный помощник ReManga: чтение глав, фарм карточек, открытие паков, прокачка карт, дневная норма и battlepass.",
-  "version": "0.5.7",
+  "version": "1.5.72",
   "action": {
     "default_title": "SailorM Helper",
     "default_popup": "popup.html",
@@ -26,7 +27,8 @@
     "storage",
     "tabs",
     "scripting",
-    "alarms"
+    "alarms",
+    "cookies"
   ],
   "host_permissions": [
     "https://remanga.org/*",
@@ -34,7 +36,8 @@
     "https://xn--80aaig9ahr.xn--c1avg/*",
     "https://*.xn--80aaig9ahr.xn--c1avg/*",
     "https://api.remanga.org/*",
-    "https://t.me/*"
+    "https://t.me/*",
+    "http://127.0.0.1:9237/*"
   ],
   "content_scripts": [
     {
@@ -44,10 +47,22 @@
         "https://xn--80aaig9ahr.xn--c1avg/*",
         "https://*.xn--80aaig9ahr.xn--c1avg/*"
       ],
+      "run_at": "document_start",
+      "js": [
+        "content-early.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://remanga.org/*",
+        "https://*.remanga.org/*",
+        "https://xn--80aaig9ahr.xn--c1avg/*",
+        "https://*.xn--80aaig9ahr.xn--c1avg/*"
+      ],
+      "run_at": "document_idle",
       "js": [
         "content.js"
-      ],
-      "run_at": "document_idle"
+      ]
     }
   ],
   "web_accessible_resources": [

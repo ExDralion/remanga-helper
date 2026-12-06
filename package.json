@@ -1,0 +1,20 @@
+{
+  "name": "sailorm-remanga-helper",
+  "version": "1.5.72",
+  "private": true,
+  "description": "ReManga Helper source, reproducible extension bundle and release checks",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "build:check": "node scripts/build.cjs --check",
+    "check": "node scripts/check.cjs",
+    "test": "node --test src/tests/unit/*.test.js src/events/city-cards/*/*.test.cjs tests/*.test.cjs",
+    "test:ui": "node scripts/smoke.cjs",
+    "test:extension": "node tests/extension.smoke.cjs",
+    "release": "node scripts/build.cjs --zip"
+  },
+  "devDependencies": {
+    "fflate": "0.8.2",
+    "playwright-core": "1.58.2"
+  }
+}

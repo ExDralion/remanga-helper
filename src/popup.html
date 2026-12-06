@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SailorM Helper</title>
+  <style>
+    body {
+      width: 340px;
+      margin: 0;
+      font: 13px/1.45 Inter, Arial, sans-serif;
+      color: #eef3ff;
+      background: #0e1118;
+    }
+    main { padding: 14px; }
+    h1 { margin: 0 0 4px; font-size: 18px; }
+    p { margin: 0; color: #9da8ba; }
+    .card {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(32,42,58,.9), rgba(20,30,32,.9));
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .stat {
+      padding: 9px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.06);
+      text-align: center;
+    }
+    .stat b { display:block; font-size:17px; }
+    .stat span { color:#9da8ba; font-size:11px; }
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 12px;
+      color: #f5f7ff;
+      background: rgba(255,255,255,.07);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button.primary {
+      background: linear-gradient(135deg, rgba(75, 166, 255, .30), rgba(104, 220, 163, .24));
+      border-color: rgba(117, 198, 255, .42);
+    }
+    .log {
+      margin-top: 10px;
+      color: #c8d0df;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+    .lrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      color: #c8d0df;
+    }
+    .lrow input[type="text"], .lrow input[type="number"] {
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 8px;
+      background: rgba(255,255,255,.06);
+      color: #eef3ff;
+      padding: 6px 8px;
+      font: inherit;
+    }
+    .lhead { font-weight: 800; margin-bottom: 2px; }
+    .lhead small { color:#9da8ba; font-weight:600; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SailorM Helper</h1>
+    <p>Панель появляется на страницах ReManga.</p>
+    <section class="card">
+      <div id="status">Загрузка...</div>
+      <div class="stats">
+        <div class="stat"><b id="chapters">0</b><span>глав</span></div>
+        <div class="stat"><b id="cards">0</b><span>карт</span></div>
+        <div class="stat"><b id="packs">0</b><span>паков</span></div>
+      </div>
+      <button class="primary" id="open">Открыть ReManga</button>
+      <button id="farm">Старт фарма</button>
+      <button id="stop">Стоп</button>
+      <div class="log" id="log"></div>
+    </section>
+
+    <section class="card">
+      <div class="lhead">⚡ Молнии <small>Daily Lightning</small></div>
+      <div class="stats">
+        <div class="stat"><b id="l-est">0</b><span>⚡ оценка</span></div>
+        <div class="stat"><b id="l-comments">0</b><span>комм. сегодня</span></div>
+        <div class="stat"><b id="l-target">200</b><span>цель глав</span></div>
+      </div>
+      <label class="lrow"><span>Комментариев (0–10)</span><input type="number" id="l-comments-count" min="0" max="10"></label>
+      <label class="lrow"><span>Текст комментария</span><input type="text" id="l-comment-text"></label>
+      <label class="lrow"><span>Удалять после отправки</span><input type="checkbox" id="l-delete"></label>
+      <label class="lrow"><span>Пауза между комм. (мин)</span><input type="number" id="l-cooldown" min="1" max="10" step="0.5"></label>
+      <label class="lrow"><span>Дневная цель глав (0–200)</span><input type="number" id="l-daily" min="0" max="200"></label>
+      <button class="primary" id="l-run">Запустить молнии</button>
+      <button id="l-run-comments">Только комментарии</button>
+      <button id="l-run-chapters">Только чтение</button>
+      <div class="log" id="l-log"></div>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -18,3 +18,12 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Private development copy; public repository contains the installed bundle.
+src/
+tests/
+scripts/
+.github/
+package.json
+package-lock.json
+.gitattributes
